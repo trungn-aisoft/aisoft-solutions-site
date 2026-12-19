@@ -24,6 +24,38 @@
     <h1>ProBros Sports Picks</h1>
     <p class="muted">Published by AiSoft Solutions LLC</p>
 
+    <section class="carousel" aria-label="App screenshots" aria-roledescription="carousel">
+      <div class="carousel-stage" id="carousel-stage">
+        <button class="carousel-btn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+        <button class="carousel-btn next" type="button" aria-label="Next screenshot">&#8250;</button>
+
+        <figure class="carousel-slide" data-index="0" data-pos="0" data-caption="NFL pick card with full write-up">
+          <img src="/screenshots/1-nfl-expanded.jpg" alt="ProBros Sports Picks NFL pick expanded with write-up" />
+        </figure>
+        <figure class="carousel-slide" data-index="1" data-pos="1" data-caption="All upcoming and graded picks in one feed">
+          <img src="/screenshots/2-all-picks.jpg" alt="ProBros Sports Picks list of upcoming and graded picks" />
+        </figure>
+        <figure class="carousel-slide" data-index="2" data-pos="2" data-caption="College football matchup notes">
+          <img src="/screenshots/3-ncaaf-expanded.jpg" alt="ProBros Sports Picks college football pick expanded with analysis" />
+        </figure>
+        <figure class="carousel-slide" data-index="3" data-pos="-2" data-caption="Filter picks by league">
+          <img src="/screenshots/4-nfl-filter.jpg" alt="ProBros Sports Picks filtered to NFL games" />
+        </figure>
+        <figure class="carousel-slide" data-index="4" data-pos="-1" data-caption="Filter by sport and pick type">
+          <img src="/screenshots/5-ncaaf-filter.jpg" alt="ProBros Sports Picks filtered to NCAAF games" />
+        </figure>
+      </div>
+
+      <p class="carousel-caption" id="carousel-caption" aria-live="polite">NFL pick card with full write-up</p>
+      <div class="carousel-dots" role="tablist" aria-label="Choose a screenshot">
+        <button class="carousel-dot" type="button" role="tab" aria-selected="true" aria-label="Screenshot 1 of 5" data-index="0"></button>
+        <button class="carousel-dot" type="button" role="tab" aria-selected="false" aria-label="Screenshot 2 of 5" data-index="1"></button>
+        <button class="carousel-dot" type="button" role="tab" aria-selected="false" aria-label="Screenshot 3 of 5" data-index="2"></button>
+        <button class="carousel-dot" type="button" role="tab" aria-selected="false" aria-label="Screenshot 4 of 5" data-index="3"></button>
+        <button class="carousel-dot" type="button" role="tab" aria-selected="false" aria-label="Screenshot 5 of 5" data-index="4"></button>
+      </div>
+    </section>
+
     <div class="card">
       <p>
         ProBros Sports Picks shares sports commentary, analysis, and picks across professional and college football
@@ -46,5 +78,111 @@
   <footer>
     &copy; 2026 AiSoft Solutions LLC &middot; <a href="mailto:support@aisoft-solutions-llc.com">support@aisoft-solutions-llc.com</a>
   </footer>
+
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll(".carousel-slide"));
+      var dots = Array.prototype.slice.call(document.querySelectorAll(".carousel-dot"));
+      var caption = document.getElementById("carousel-caption");
+      var stage = document.getElementById("carousel-stage");
+      var prevBtn = document.querySelector(".carousel-btn.prev");
+      var nextBtn = document.querySelector(".carousel-btn.next");
+      var total = slides.length;
+      var active = 0;
+      var timer = null;
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function relativePos(index, center) {
+        var diff = (index - center + total) % total;
+        if (diff > Math.floor(total / 2)) diff -= total;
+        return diff;
+      }
+
+      function render() {
+        for (var i = 0; i < total; i++) {
+          var pos = relativePos(i, active);
+          slides[i].setAttribute("data-pos", String(pos));
+          slides[i].setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+          dots[i].setAttribute("aria-selected", i === active ? "true" : "false");
+        }
+        if (caption) {
+          caption.textContent = slides[active].getAttribute("data-caption") || "";
+        }
+      }
+
+      function goTo(index) {
+        active = (index + total) % total;
+        render();
+      }
+
+      function startAuto() {
+        if (reduceMotion) return;
+        stopAuto();
+        timer = window.setInterval(function () {
+          goTo(active + 1);
+        }, 3500);
+      }
+
+      function stopAuto() {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      prevBtn.addEventListener("click", function () {
+        goTo(active - 1);
+        startAuto();
+      });
+
+      nextBtn.addEventListener("click", function () {
+        goTo(active + 1);
+        startAuto();
+      });
+
+      slides.forEach(function (slide, idx) {
+        slide.addEventListener("click", function () {
+          if (idx !== active) {
+            goTo(idx);
+            startAuto();
+          }
+        });
+      });
+
+      dots.forEach(function (dot, idx) {
+        dot.addEventListener("click", function () {
+          goTo(idx);
+          startAuto();
+        });
+      });
+
+      stage.addEventListener("mouseenter", stopAuto);
+      stage.addEventListener("mouseleave", startAuto);
+      stage.addEventListener("focusin", stopAuto);
+      stage.addEventListener("focusout", startAuto);
+
+      var touchStartX = null;
+      stage.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          stopAuto();
+        }
+      }, { passive: true });
+
+      stage.addEventListener("touchend", function (e) {
+        if (touchStartX !== null && e.changedTouches && e.changedTouches.length === 1) {
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 36) {
+            goTo(dx < 0 ? active + 1 : active - 1);
+          }
+        }
+        touchStartX = null;
+        startAuto();
+      }, { passive: true });
+
+      render();
+      startAuto();
+    })();
+  </script>
 </body>
 </html>

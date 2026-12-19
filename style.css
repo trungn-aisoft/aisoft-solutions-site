@@ -118,3 +118,204 @@ footer {
   color: var(--muted);
   font-size: 13px;
 }
+
+/* Screenshot carousel (rotating wheel) */
+.carousel {
+  margin: 22px 0 28px;
+  user-select: none;
+}
+
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: 465px;
+  overflow: hidden;
+  perspective: 1100px;
+  touch-action: pan-y;
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 215px;
+  margin: 0;
+  padding: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--navy);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+.carousel-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  transition: filter 0.65s ease;
+}
+
+.carousel-slide[data-pos="0"] {
+  transform: translate(-50%, -50%) translateX(0) scale(1) rotateY(0deg);
+  z-index: 5;
+  border-color: rgba(245, 184, 61, 0.78);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.72),
+    0 0 26px rgba(245, 184, 61, 0.18);
+  cursor: default;
+}
+
+.carousel-slide[data-pos="0"] img {
+  filter: brightness(1);
+}
+
+.carousel-slide[data-pos="-1"] {
+  transform: translate(-50%, -50%) translateX(-165px) scale(0.82) rotateY(16deg);
+  z-index: 4;
+}
+
+.carousel-slide[data-pos="1"] {
+  transform: translate(-50%, -50%) translateX(165px) scale(0.82) rotateY(-16deg);
+  z-index: 4;
+}
+
+.carousel-slide[data-pos="-1"] img,
+.carousel-slide[data-pos="1"] img {
+  filter: brightness(0.58);
+}
+
+.carousel-slide[data-pos="-2"] {
+  transform: translate(-50%, -50%) translateX(-270px) scale(0.66) rotateY(24deg);
+  z-index: 3;
+}
+
+.carousel-slide[data-pos="2"] {
+  transform: translate(-50%, -50%) translateX(270px) scale(0.66) rotateY(-24deg);
+  z-index: 3;
+}
+
+.carousel-slide[data-pos="-2"] img,
+.carousel-slide[data-pos="2"] img {
+  filter: brightness(0.32);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(19, 31, 54, 0.9);
+  color: var(--gold);
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+  background: rgba(46, 68, 98, 0.95);
+  border-color: var(--gold);
+  outline: none;
+}
+
+.carousel-btn.prev {
+  left: 4px;
+}
+
+.carousel-btn.next {
+  right: 4px;
+}
+
+.carousel-caption {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 8px;
+  min-height: 22px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-dot {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.carousel-dot[aria-selected="true"]::before {
+  background: var(--gold);
+  transform: scale(1.2);
+}
+
+.carousel-dot:focus-visible {
+  outline: 2px solid var(--gold);
+  border-radius: 50%;
+}
+
+@media (max-width: 600px) {
+  .carousel-stage {
+    height: 395px;
+  }
+
+  .carousel-slide {
+    width: 180px;
+    border-radius: 20px;
+  }
+
+  .carousel-slide[data-pos="-1"] {
+    transform: translate(-50%, -50%) translateX(-110px) scale(0.82) rotateY(16deg);
+  }
+
+  .carousel-slide[data-pos="1"] {
+    transform: translate(-50%, -50%) translateX(110px) scale(0.82) rotateY(-16deg);
+  }
+
+  .carousel-slide[data-pos="-2"] {
+    transform: translate(-50%, -50%) translateX(-175px) scale(0.66) rotateY(24deg);
+  }
+
+  .carousel-slide[data-pos="2"] {
+    transform: translate(-50%, -50%) translateX(175px) scale(0.66) rotateY(-24deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slide {
+    transition: opacity 0.2s ease;
+  }
+}

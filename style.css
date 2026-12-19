@@ -44,6 +44,31 @@ nav {
   font-weight: 700;
   font-size: 18px;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  height: 1.15em;
+  width: 1.15em;
+  border-radius: 5px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.hero-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-icon {
+  height: 1em;
+  width: 1em;
+  border-radius: 7px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .nav-links {

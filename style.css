@@ -25,6 +25,11 @@ header {
   background: rgba(19, 31, 54, 0.85);
 }
 
+.bottom-banner {
+  border-top: 1px solid var(--border);
+  background: rgba(19, 31, 54, 0.85);
+}
+
 .wrap {
   max-width: 760px;
   margin: 0 auto;
